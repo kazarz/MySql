@@ -1,0 +1,29 @@
+SELECT *
+FROM sales
+WHERE  order_date IS NOT NULL
+;
+
+-- sales over time--
+
+SELECT
+year(order_date) AS years,
+month(order_date) AS months,
+Sum(sales_amount) AS Income,
+count(distinct(customer_key)) AS total_customers,
+SUM(quantity) AS total_quantity
+FROM sales 
+WHERE  order_date IS NOT NULL
+group by years, months
+ORDER BY Years , months 
+;
+
+SELECT
+date_format(order_date, '%Y-%m-01') AS months,
+Sum(sales_amount) AS Income,
+count(distinct(customer_key)) AS total_customers,
+SUM(quantity) AS total_quantity
+FROM sales 
+WHERE  order_date IS NOT NULL
+group by  months
+ORDER BY  months 
+;
